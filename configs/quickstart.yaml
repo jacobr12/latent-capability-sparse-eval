@@ -1,0 +1,14 @@
+# Smoke-test config: single seed, one density, fast convergence
+defaults:
+  - _self_
+
+experiment:
+  name: quickstart
+  n_models: 30
+  n_items: 50
+  densities: [0.3]
+  mechanisms: [mcar]
+  estimators: [1PL, 2PL, MC]
+  seeds: [0]
+  n_workers: 1
+  output_dir: results/quickstart

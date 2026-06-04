@@ -1,0 +1,34 @@
+defaults:
+  - _self_
+
+experiment:
+  name: synthetic
+  n_models: 100
+  n_items: 200
+  densities: [0.1, 0.3, 0.5]
+  mechanisms: [mcar, mar_topic, mnar_ability]
+  estimators: [1PL, 2PL, MIRT, MC, Hybrid]
+  seeds: [0, 1, 2, 3, 4]
+  n_workers: 1
+  output_dir: results/synthetic
+
+data:
+  latent_dim: 1
+  latent_dim_mirt: 3
+  n_topics: 5
+  a_log_std: 0.3
+
+estimator:
+  max_iter: 2000
+  lr: 0.05
+  tol: 1.0e-6
+  weight_decay: 1.0e-3
+
+splits:
+  val_frac: 0.1
+  test_frac: 0.1
+
+metrics:
+  ece_bins: 15
+  bootstrap_resamples: 200
+  bootstrap_ci: 0.95

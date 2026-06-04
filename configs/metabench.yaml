@@ -1,0 +1,23 @@
+defaults:
+  - _self_
+
+experiment:
+  name: metabench
+  estimators: [1PL, 2PL, MIRT, MC, Hybrid]
+  seed: 0
+  output_dir: results/metabench
+  max_models: null
+  max_items: null
+
+estimator:
+  max_iter: 1500
+  lr: 0.03
+  tol: 1.0e-5
+
+splits:
+  val_frac: 0.1
+  test_frac: 0.1
+
+metrics:
+  ece_bins: 15
+  bootstrap_resamples: 200
